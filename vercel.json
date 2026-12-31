@@ -1,0 +1,339 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/activations",
+      "destination": "/photography",
+      "permanent": true
+    },
+    {
+      "source": "/activations-1",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/activationsphoto",
+      "destination": "/photography",
+      "permanent": true
+    },
+    {
+      "source": "/all-yoga",
+      "destination": "/photography#lifestyle",
+      "permanent": true
+    },
+    {
+      "source": "/anthony-sylvan",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/babiboi-miss-bitch",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/babiboi-molasses",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/babidoll-miss-bitch-1",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/battleground-documentary",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/beats",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/bloodbathstudiodocumentary",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-directing",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/commercialcinematography",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/commercialphotography",
+      "destination": "/photography",
+      "permanent": true
+    },
+    {
+      "source": "/creativedirection",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dell-collaboration-series",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/dell-hybrid-workspace-series",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/desert-roses-fashion-show",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/desertroses",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/documentarydirecting",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/elrose",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/fashion-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fashion-directing",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/fetch",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/foster-grant",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/girlslikeus",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/h-e-b-be-the-change-afia-foods",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/h-e-b-be-the-change-tamalitoz",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/heb-winner",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/home11",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/homewater",
+      "destination": "/photography#home-water",
+      "permanent": true
+    },
+    {
+      "source": "/indeedideacenter",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/itshershot",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/jvn-grove",
+      "destination": "/photography#jvn-grove",
+      "permanent": true
+    },
+    {
+      "source": "/jvn-grove-1",
+      "destination": "/photography#spirali",
+      "permanent": true
+    },
+    {
+      "source": "/lead-with-love",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/leaffilter",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/loving-libby",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/lucktoberfest-1-1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/metanoia",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/modelo",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/music",
+      "destination": "/photography#music",
+      "permanent": true
+    },
+    {
+      "source": "/musiccinematography",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/musiccinematography1",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/musicdirecting",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/netfix-roaring-20s-promo",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/personal",
+      "destination": "/photography#editorial",
+      "permanent": true
+    },
+    {
+      "source": "/personal-1",
+      "destination": "/photography#editorial",
+      "permanent": true
+    },
+    {
+      "source": "/reverie",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/selected-work",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/social",
+      "destination": "/photography",
+      "permanent": true
+    },
+    {
+      "source": "/square-only-in-atx-mini-docuseries",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/sxsw-politics-house",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/usaa",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/veneration",
+      "destination": "/#directing",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.hannahvarnell.com"
+        }
+      ],
+      "destination": "https://hannahvarnell.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
+  ]
+}

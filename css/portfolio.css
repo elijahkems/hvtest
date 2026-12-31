@@ -1,0 +1,309 @@
+/* full photography portfolio — a gallery, so no scroll snapping here */
+
+body.portfolio{
+  overflow-y:auto;
+  background:var(--black);
+}
+
+.portfolio .wrap{padding-left:var(--pad);padding-right:var(--pad)}
+/* .sec (cinematography page's reel/filter sections, borrowed from the
+   homepage) already pads itself horizontally by var(--pad) — stacking
+   the rule above on top of that squeezed .wrap ~160px narrower than
+   its actual container, which on #work-grid's auto-fill tile columns
+   was enough to drop a whole column and render every tile oversized.
+   Homepage sections aren't under body.portfolio, so they never hit
+   this; only .sec nested in a portfolio page's .wrap needs the undo. */
+.portfolio .sec .wrap{padding-left:0;padding-right:0}
+
+/* Copy scrolls under the fixed nav on this page, unlike the homepage where
+   every section is a full-bleed image. Give the bar something to sit on. */
+.portfolio .nav{mix-blend-mode:normal}
+.portfolio .nav::before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,var(--black) 30%,rgba(10,10,11,.86) 70%,rgba(10,10,11,0) 100%);
+  pointer-events:none;
+}
+.portfolio .nav-mark,.portfolio .nav-links a{color:var(--paper)}
+
+/* .cine-hero (cinematography page only) opens on a homepage-style hero —
+   a full-bleed video, not this page type's usual flat dark background —
+   so the gradient backdrop above would show as a visible dark bar over
+   the video. Difference blend (the non-portfolio default) reads fine
+   against both the hero video and the plain-dark sections below it,
+   same as it already does on the homepage itself. */
+.cine-hero .nav{mix-blend-mode:difference}
+.cine-hero .nav::before{display:none}
+
+/* Homepage's hero-role is a multi-tag role list (creative director ·
+   director · photographer) in small magenta caps; this page only ever
+   shows the single word "cinematography", so it reads better larger
+   and in the same paper-white as the kicker above it, not styled like
+   a tag. */
+.cine-hero .hero-role{
+  color:var(--paper);
+  font-size:clamp(1rem,2.2vw,1.4rem);
+}
+
+/* The category section below the hero inherited .sec's
+   min-height:100svh + justify-content:center (built for a single
+   full-viewport hero on a scroll-snap page), which on a tall viewport
+   left a big dead gap above the filter tabs while this section's own
+   content (filters+grid) was vertically centered inside it. This page
+   scrolls normally, not section-by-section, so the category section
+   doesn't need to fill or center within the viewport at all — let it
+   size to its own content, right under the hero, like .pf-project does. */
+.cine-hero #cine-main .sec:not(.hero){
+  min-height:0;justify-content:flex-start;
+  padding-top:clamp(2.5rem,6vh,4rem);
+}
+
+.pf-head{
+  padding:clamp(6rem,16vh,11rem) 0 clamp(2.5rem,6vh,4.5rem);
+  border-bottom:1px solid var(--line);
+}
+
+.back{
+  display:inline-block;
+  font-family:var(--mono);font-size:var(--t-label);
+  letter-spacing:.2em;text-transform:lowercase;color:var(--paper-faint);
+  margin-bottom:clamp(1.5rem,4vh,2.5rem);
+  transition:color .35s;
+}
+.back:hover{color:var(--paper)}
+
+/* line-height needs to clear the Bodoni descenders on p, g and y —
+   at .98 they collide with the lede below */
+.pf-title{
+  font-family:var(--serif);
+  font-size:clamp(2.4rem,7vw,5.5rem);
+  font-weight:500;line-height:1.12;letter-spacing:-.02em;
+  margin:0 0 clamp(1.5rem,3vh,2.25rem);text-transform:lowercase;
+}
+/* Photography page title only — matches "trusted by"'s grotesk/bold
+   treatment instead of the shared serif other .pf-title pages keep. */
+.pf-title-grotesk{
+  font-family:var(--grotesk);
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+
+.pf-lede{
+  max-width:44rem;margin:0;
+  font-size:var(--t-body);line-height:1.62;color:var(--paper-dim);
+}
+
+/* Featured-image index — one cover per category so it reads at a glance,
+   rather than only being discoverable by scrolling the whole page. Cards
+   link to each album's spot in the big scroll below; scroll-behavior and
+   each .pf-album's scroll-margin-top (further down) make that landing
+   clear the fixed nav instead of hiding the heading under it. */
+body.portfolio{scroll-behavior:smooth}
+.pf-index{
+  padding:clamp(2rem,5vh,3.5rem) 0;
+  border-bottom:1px solid var(--line);
+}
+.pf-index-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(.6rem,1.4vw,1.1rem);
+}
+.pf-index-card{
+  position:relative;display:block;aspect-ratio:4/5;overflow:hidden;
+  background:var(--black-2);
+}
+.pf-index-card img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease;
+}
+.pf-index-card:hover img{transform:scale(1.04)}
+.pf-index-card::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(10,10,11,.8) 0%,rgba(10,10,11,.1) 55%,transparent 100%);
+}
+.pf-index-name{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:.9rem 1rem;
+  font-family:var(--serif);font-size:clamp(.95rem,1.8vw,1.3rem);
+  text-transform:lowercase;color:var(--paper);
+}
+@media (max-width:900px){.pf-index-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* Big continuous scroll, per directive — one large full-bleed image at a
+   time rather than a grid of thumbnails. .pf-grid is a direct, unpadded
+   child of .pf-album (not inside .wrap), so it runs edge to edge; only the
+   quiet .pf-bar label stays inside .wrap for readable margins. */
+.pf-album{
+  padding:clamp(2.5rem,6vh,4rem) 0;border-bottom:1px solid var(--line-soft);
+  scroll-margin-top:5.5rem;
+}
+.pf-album:last-child{border-bottom:none}
+
+.pf-bar{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:1rem;margin-bottom:clamp(1.5rem,4vh,2.5rem);
+}
+.pf-name{
+  font-family:var(--serif);
+  font-size:clamp(1.4rem,3.2vw,2.4rem);
+  font-weight:500;line-height:1;margin:0;text-transform:lowercase;
+}
+
+.pf-grid{
+  display:flex;flex-direction:column;
+  gap:clamp(1.5rem,4vh,3rem);
+}
+.pf-grid img{
+  width:100%;height:auto;display:block;
+  cursor:zoom-in;
+  opacity:.95;
+  transition:opacity .5s;
+  background:var(--black-2);
+}
+.pf-grid img:hover{opacity:1}
+
+/* ---------- photography landing: filterable gallery ----------
+   Same pattern as the homepage's directing section — one shared tile
+   grid, filter tabs (.filters/.filter, .grid/.tile all reused from
+   site.css) toggle which album's photos are visible. */
+#gallery{padding:clamp(2rem,5vh,3.5rem) 0 clamp(3rem,7vh,5rem)}
+/* Masonry columns, not .grid's row-based CSS grid — a fixed-height
+   grid row leaves empty cells next to anything shorter than the
+   tallest photo in that row. Columns let each photo keep its own
+   aspect ratio (no cropping) and stack tight with nothing after it. */
+#photo-grid{
+  display:block;column-count:1;
+  column-gap:clamp(.4rem,1vw,.85rem);
+}
+@media (min-width:560px){ #photo-grid{column-count:2} }
+@media (min-width:900px){ #photo-grid{column-count:3} }
+@media (min-width:1300px){ #photo-grid{column-count:4} }
+#photo-grid .tile{
+  aspect-ratio:auto;height:auto;width:100%;
+  display:block;break-inside:avoid;
+  margin-bottom:clamp(.4rem,1vw,.85rem);
+}
+/* #photo-grid .tile's ID selector outranks the shared .tile[hidden]
+   rule's specificity, so hidden tiles were staying visible — this
+   restates it at matching specificity. */
+#photo-grid .tile[hidden]{display:none}
+#photo-grid .tile img{width:100%;height:auto;object-fit:contain}
+
+/* ---------- photography landing: standalone project sections ----------
+   home water / jvn grove / spirali bodywork, below the filterable
+   grid — title, description, then that project's own photos. Same
+   shape as rachelmcdonald.com/films: name, a few lines about it,
+   then the work itself, repeated per project. */
+.pf-project{
+  padding:clamp(3rem,7vh,5rem) 0;
+  border-top:1px solid var(--line);
+}
+.pf-project-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  margin:0 0 1rem;text-transform:lowercase;letter-spacing:-.01em;
+}
+.pf-project-desc{
+  max-width:38rem;margin:0 0 clamp(1.75rem,4vh,2.5rem);
+  font-size:1rem;line-height:1.65;color:var(--paper-dim);
+}
+/* Two fixed-height rows, extra photos overflow sideways rather than
+   wrapping to a third row — grid-auto-flow:column fills top-then-bottom
+   per column before starting the next, so a column always pairs one
+   photo above another. Columns size to their content (max-content),
+   not a fixed width, so each photo renders at its own native aspect
+   ratio instead of being cropped to a shared box — a landscape photo
+   runs wider than a portrait one instead of losing its edges to
+   object-fit:cover. */
+/* width:max-content + margin-inline:auto centers the grid when its
+   columns don't fill .wrap (fewer photos than fit on screen);
+   max-width:100% caps it back to full-width + scrollable once the
+   columns exceed that, same as before. */
+.pf-project-grid{
+  /* .grid's shared base rule (site.css) sets grid-template-columns:
+     repeat(auto-fill,...), which stretches to fill the container and
+     overrides the auto-flow/auto-columns sizing below unless reset. */
+  display:grid;grid-auto-flow:column;grid-template-columns:none;
+  grid-template-rows:repeat(2,clamp(8.5rem,21vw,13.5rem));
+  grid-auto-columns:max-content;
+  gap:clamp(.4rem,1vw,.85rem);
+  width:max-content;max-width:100%;margin-inline:auto;
+  overflow-x:auto;overflow-y:hidden;
+  padding-bottom:.85rem;margin-bottom:-.85rem;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.pf-project-grid::-webkit-scrollbar{height:4px}
+.pf-project-grid::-webkit-scrollbar-track{background:transparent}
+.pf-project-grid::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.pf-project-grid img{
+  display:block;height:100%;width:auto;justify-self:center;
+  cursor:zoom-in;opacity:.95;transition:opacity .5s;background:var(--black-2);
+  scroll-snap-align:start;
+}
+.pf-project-grid img:hover{opacity:1}
+
+.pf-foot{
+  padding:clamp(2.5rem,6vh,4rem) 0 clamp(2rem,5vh,3rem);
+  border-top:1px solid var(--line);
+}
+.pf-foot .foot{margin-top:0;padding-top:0;border-top:none}
+
+/* lightbox */
+.lightbox{
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(1rem,3vw,2.5rem);
+}
+.lightbox img{
+  max-width:100%;max-height:100%;
+  width:auto;height:auto;object-fit:contain;
+}
+
+/* ---------- about ----------
+   Portrait beside the copy on wide screens — stacked on narrow ones,
+   same as the old site's /about page would never fit a true two-column
+   layout on a phone. .about-sec .wrap is wider than the gallery pages'
+   default so the two columns have room; the copy column caps its own
+   measure (.about-text) so lines don't run too long next to a narrower
+   photo. */
+.about-sec{padding:clamp(1rem,4vh,2.5rem) 0 clamp(4rem,10vh,6rem)}
+.about-sec .wrap{max-width:56rem}
+.about-grid{
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(2rem,5vh,2.75rem);
+}
+.about-photo{
+  display:block;width:100%;max-width:26rem;height:auto;
+  background:var(--black-2);
+}
+.about-credit{
+  margin:.6rem 0 0;max-width:26rem;width:100%;
+  font-family:var(--mono);font-size:var(--t-micro);
+  letter-spacing:.1em;text-transform:lowercase;color:var(--paper-faint);
+}
+.about-text{width:100%;max-width:30rem}
+.about-copy p{
+  font-size:var(--t-body);line-height:1.7;color:var(--paper-dim);
+  margin:0 0 1.25rem;
+}
+.about-copy p:last-child{margin-bottom:0}
+.about-reach{
+  margin:clamp(2.5rem,6vh,3.5rem) 0 0;
+  font-family:var(--mono);font-size:var(--t-label);
+  letter-spacing:.14em;text-transform:lowercase;color:var(--paper-faint);
+}
+.about-reach a{color:var(--paper);border-bottom:1px solid var(--line);transition:border-color .35s}
+.about-reach a:hover{border-color:var(--paper)}
+
+@media (min-width:860px){
+  .about-grid{
+    flex-direction:row;align-items:flex-start;
+    gap:clamp(2.5rem,5vw,4rem);
+  }
+  .about-photo,.about-credit{max-width:22rem}
+  .about-text{padding-top:.5rem}
+  .about-reach{text-align:left}
+}
+@media (max-width:859px){
+  .about-photo,.about-credit{margin-left:auto;margin-right:auto}
+  .about-reach{text-align:center}
+}

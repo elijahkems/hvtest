@@ -1,0 +1,440 @@
+/* frame — nav, margins, borders and type scale for hannahvarnell.com's own
+   pages. Loaded last, after site.css / portfolio.css / work.css.
+
+   One narrow margin, one interface type size, a solid bar that stays put,
+   square media, the same space above every section.
+
+   Scoped to body[class], the same convention site.css uses: /hvfilms has a
+   bare <body> and doesn't load this file, so it keeps its own look. Remove
+   the <link> to this file and the previous design comes straight back. */
+
+/* page: absolute black; only the footer panel (--panel) is lighter */
+:root{--black:#000}
+
+body[class]{
+  /* Schibsted Grotesk, free on Google Fonts, linked in each page's <head> */
+  --grotesk:'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --serif:var(--grotesk);
+  --name-font:'Tenor Sans',Optima,sans-serif;   /* landing name and the nav's hv */
+  --mono:var(--grotesk);
+  --pad:15px;          /* outer margin, every width */
+  --maxw:none;         /* content runs margin to margin */
+  --gap:10px;          /* between tiles */
+  --bar:59px;          /* nav height */
+  --radius:0;          /* square corners everywhere */
+  --ui:11.2px;         /* nav, headings, filters, footer */
+  --mark:16px;         /* the nav's hv */
+  --name:min(60px,13vw);   /* 60px; phones get the largest size that fits */
+  --role:var(--ui);    /* the line under the name */
+  --name-gap:.12em;    /* between the name and the roles */
+  --small:11px;        /* credits, back links; smallest size used */
+  --cover:12px;        /* labels on the image covers */
+  --t-body:11.2px;--t-label:11px;--t-micro:11px;   /* paragraphs, labels */
+  --land:60px;         /* space above every section */
+  --black-2:var(--black);   /* only the footer panel is lighter */
+  --panel:#19171a;     /* footer panel */
+}
+@media (min-width:810px){
+  body[class]{--bar:62px;--gap:15px}
+}
+/* tablet and up: one fixed type size, no scaling with the window */
+@media (min-width:768px){
+  body[class]{
+    --ui:15.1px;--mark:21px;--role:23px;--t-body:11px;--cover:11px;--land:100px;
+  }
+}
+
+/* ---------- nav ---------- */
+
+body[class] .nav{
+  height:var(--bar);padding:0 var(--pad);
+  mix-blend-mode:normal;pointer-events:auto;
+}
+/* the bar and the section tabs: solid black */
+body[class] .nav,
+body[class] .filters{background:var(--black)}
+body[class] .nav::before{display:none}
+body[class] .nav-links{gap:.75em;font-size:var(--ui)}
+body[class] .nav-mark,
+body[class] .nav-links a{
+  font-family:var(--grotesk);font-weight:400;font-size:var(--ui);
+  line-height:1.2;letter-spacing:.01em;color:var(--paper);
+  padding:0;white-space:nowrap;
+}
+body[class] .nav-mark{font-family:var(--name-font);font-size:var(--mark);letter-spacing:-.02em}   /* same cut as the landing name */
+/* the page you're on stays bright and the rest dim, same as the section tabs;
+   it stands in for a page heading */
+body[class] .nav-links:has([aria-current]) a:not([aria-current],:hover,:focus-visible){color:var(--paper-dim)}
+/* taller tap area without changing the layout */
+body[class] .nav-links a::before{content:'';position:absolute;inset:-14px -4px}
+
+/* ---------- hero: a framed film filling the first screen ---------- */
+
+body[class] .sec.hero{
+  height:100svh;min-height:420px;
+  padding:var(--bar) var(--pad) var(--pad);
+}
+body[class] .hero-media{
+  position:relative;inset:auto;flex:1;min-height:0;
+  border-radius:var(--radius);overflow:hidden;
+}
+body[class] .hero-media video{position:absolute;inset:0}
+
+/* name, then the roles on one line */
+body[class] .tagline{
+  position:absolute;z-index:1;margin:0;
+  left:var(--pad);bottom:calc(var(--pad)*2);
+  font-family:var(--grotesk);font-weight:400;font-size:var(--role);
+  line-height:1.2;letter-spacing:0;
+  text-transform:lowercase;color:var(--paper);
+}
+body[class] .tagline span{display:block;white-space:nowrap}
+body[class] .tagline span:first-child{
+  font-family:var(--name-font);font-size:var(--name);line-height:1;letter-spacing:-.02em;
+  margin:0 0 var(--name-gap) -.02em;   /* optical: large h lines up with the small text */
+}
+/* the h's stem starts .06em inside the name and the c .049em inside the roles;
+   the difference puts both on one line at every size */
+body[class] .tagline span:last-child{padding-left:calc(var(--name)*.06 - var(--role)*.049)}
+body[class] .tagline i{font-style:normal}   /* dots between roles */
+/* phones: stop short of the screen's bottom so the next section's tabs show.
+   svh = height with the address bar out, so they show from the first moment;
+   the 54px is the row of tabs plus breathing room below it */
+@media (max-width:767.98px){
+  body[class] .sec.hero{height:calc(100svh - var(--land) - 54px);min-height:0}
+}
+body[class] .scroll-cue{
+  display:flex;left:50%;right:auto;bottom:calc(var(--pad)*2);
+  transform:translateX(-50%);
+}
+/* below desktop the role line crosses the middle, so the arrow sits above */
+@media (max-width:999.98px){
+  body[class] .scroll-cue{bottom:calc(var(--pad)*2 + var(--role)*1.2 + var(--name)*1.12 + 20px)}
+}
+
+/* the one spacing rule: every section, and the footer, starts --land below
+   whatever comes before it. Sections carry no bottom padding and no lines. */
+body[class] .sec.hero ~ .sec,
+body.portfolio .pf-project,
+body.work-page .film,
+body[class] .home-foot,
+body[class] .pf-foot,
+body[class] .err-foot{margin-top:var(--land)}
+/* links that jump to a section keep that same space under the nav */
+body.no-snap #directing,
+body.portfolio .pf-project,
+body.work-page .film{scroll-margin-top:calc(var(--bar) + var(--land))}
+
+/* ---------- one continuous page ----------
+   site.css gives .scroller its own 100svh scroll area, which left the
+   footer outside it as a separate layer. Here the document scrolls. */
+
+html:has(> body.no-snap){scroll-behavior:smooth}
+body.no-snap .scroller{height:auto;overflow:visible}
+@media (prefers-reduced-motion:reduce){
+  html:has(> body.no-snap){scroll-behavior:auto}
+}
+
+/* ---------- sections ---------- */
+
+body.no-snap #directing,
+body.no-snap #clients,
+body.no-snap #selects{padding-top:0;padding-bottom:0}
+body[class] .trusted{background:var(--black)}
+
+body[class] .sec-title,
+body.no-snap #clients .sec-title,
+body[class] .pf-title,
+body[class] .pf-project-title,
+body[class] .pf-name,
+body[class] .film-title,
+body[class] .err-title{
+  font-family:var(--grotesk);font-weight:400;font-size:var(--ui);
+  line-height:1.2;letter-spacing:0;text-transform:lowercase;
+}
+body.no-snap #clients .sec-title{margin:0 0 clamp(30px,4vw,54px)}
+
+body.no-snap .clients{
+  font-size:var(--ui);line-height:1.3;column-gap:var(--gap);
+  color:var(--paper-dim);
+}
+
+/* ---------- filters: same voice as the nav ---------- */
+
+/* sticks under the nav for the length of its own section. Runs edge to edge;
+   the padding is offset by the margins so nothing around it moves */
+body[class] .filters{
+  position:sticky;top:calc(var(--bar) - 1px);z-index:80;   /* 1px under the nav: no seam */
+  gap:0 .75em;font-size:var(--ui);
+  margin:-8px calc(var(--pad)*-1) 7px;padding:8px var(--pad);
+}
+body[class] .filter,
+body.no-snap .filter{
+  border:none;background:none;padding:.4em 0;
+  font-family:var(--grotesk);font-size:var(--ui);line-height:1.3;
+  letter-spacing:.01em;color:var(--paper-dim);
+}
+body[class] .filter[aria-selected="true"],
+body.no-snap .filter[aria-selected="true"]{
+  color:var(--paper);background:none;border:none;
+}
+@media (hover:hover){
+  body[class] .filter:hover{color:var(--gold-pale)}
+}
+
+/* ---------- media ---------- */
+
+body[class] .grid{gap:var(--gap)}
+body[class] .tile,
+body[class] .photo-tile img,
+body[class] .pf-grid img,
+body[class] .pf-project-grid img,
+body[class] .about-photo,
+body[class] .film-player,
+body[class] .ov-video,
+body[class] .ov-grid img,
+body[class] .ov-photo img,
+body[class] .lightbox img{border-radius:var(--radius)}
+body[class] .film-player,
+body[class] .ov-video{overflow:hidden}
+
+body[class] .photo-grid,
+body[class] #photo-grid{column-gap:var(--gap)}
+body[class] .photo-tile,
+body[class] #photo-grid .tile{margin-bottom:var(--gap)}
+
+/* homepage photos: one row, all the same height, scrolls sideways edge to edge */
+body.no-snap #selects .photo-grid{
+  columns:auto;display:flex;gap:var(--gap);
+  margin-inline:calc(var(--pad)*-1);padding:0 var(--pad);
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+}
+/* every photo at its own width */
+body.no-snap #selects .photo-tile{flex:none;width:auto;margin:0}
+body.no-snap #selects .photo-tile img{height:clamp(220px,38vw,560px);width:auto;max-width:none}
+
+/* its scrollbar (js/scrollbar.js): 2px line, taller invisible grab area */
+.row-bar{
+  position:relative;height:2px;margin-top:15px;
+  background:var(--panel);cursor:pointer;touch-action:none;
+}
+.row-bar[hidden]{display:none}
+.pf-project .row-bar{margin-inline:var(--pad)}
+.row-bar::before{content:'';position:absolute;inset:-14px 0}
+.row-thumb{position:absolute;left:0;top:0;height:100%;background:var(--paper);transition:background-color .35s}
+.row-bar.is-held .row-thumb{background:var(--gold-pale)}
+@media (hover:hover){
+  .row-bar:hover .row-thumb{background:var(--gold-pale)}
+}
+
+body[class] .tile-cap,
+body[class] .tile-client{padding:var(--gap)}
+/* same plain label on every page's tiles: no dark fade behind it */
+body[class] .tile-cap{background:none;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+@media (min-width:700px){
+  body[class] #work-grid{grid-template-columns:repeat(2,1fr)}
+}
+body[class] .tile-name,
+body[class] .tile-client{
+  font-family:var(--grotesk);font-weight:400;font-size:var(--cover);
+  line-height:1.3;letter-spacing:.02em;text-transform:lowercase;
+  color:var(--paper);
+}
+
+/* ---------- small type ---------- */
+
+body[class] .back,
+body[class] .link-out,
+body[class] .label,
+body[class] .film-num,
+body[class] .film-role,
+body[class] .credits dt,
+body[class] .about-credit,
+body[class] .err-code{
+  font-family:var(--grotesk);font-size:var(--small);line-height:1.3;
+  letter-spacing:.02em;text-transform:lowercase;color:var(--paper-faint);
+}
+
+/* ---------- inner pages ---------- */
+
+body.portfolio .pf-head{
+  padding:calc(var(--bar) + 15px) 0 15px;
+  border-bottom:none;
+}
+body.portfolio .back{margin-bottom:0}
+body.portfolio .pf-title{margin:0}
+body.portfolio .pf-lede{margin-top:15px;max-width:30rem}
+
+/* album and work pages: back link and title on one line, straight under the nav */
+body.portfolio .pf-head .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .75em}
+body.portfolio .pf-head .pf-lede{flex:0 0 100%;max-width:none;padding-right:max(0px,100% - 30rem)}
+
+/* photography: tabs start where they stick. about: photo starts where the
+   homepage film does */
+body.portfolio #gallery{padding:calc(var(--bar) + 7px) 0 0}
+body.portfolio #about-main{padding-top:var(--bar)}
+.sr-only{
+  position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+body.portfolio.cine-hero #cine-main .sec:not(.hero){
+  padding-top:0;padding-bottom:0;
+}
+
+/* standalone photo projects */
+body.portfolio .pf-project{
+  padding:0;border-top:none;
+}
+body.portfolio .pf-project-title{margin:0 0 15px}
+body.portfolio .pf-project-desc{
+  max-width:30rem;margin-bottom:clamp(30px,4vw,54px);
+  font-size:var(--t-body);line-height:1.45;
+}
+body.portfolio .pf-project-grid img{justify-self:start}
+body.portfolio .pf-project-grid{
+  gap:var(--gap);margin-inline:0;padding-inline:var(--pad);
+  scroll-padding-inline:var(--pad);
+}
+
+/* single-album pages */
+body.portfolio .pf-album{padding:0 var(--pad);border-bottom:none}
+body.portfolio .pf-grid{gap:var(--gap)}
+
+/* about */
+body.portfolio .about-sec{padding:0}
+body.portfolio .about-sec .wrap{max-width:none}
+body.portfolio .about-grid{display:grid;grid-template-columns:1fr;gap:30px var(--gap)}
+body.portfolio .about-photo,
+body.portfolio .about-credit{max-width:none;margin-inline:0}
+body.portfolio .about-text{max-width:34rem;padding-top:0}
+body.portfolio .about-copy p{
+  font-size:var(--ui);line-height:1.3;color:var(--paper);margin-bottom:1em;
+}
+body.portfolio .about-reach{
+  margin-top:clamp(30px,4vw,54px);text-align:left;
+  font-family:var(--grotesk);font-size:var(--ui);line-height:1.3;
+  letter-spacing:0;color:var(--paper-dim);
+}
+@media (min-width:810px){
+  body.portfolio .about-grid{grid-template-columns:1fr 1fr}
+  body.portfolio .about-media{max-width:34rem}
+}
+
+/* work */
+body.work-page .film{
+  margin-inline:var(--pad);margin-bottom:0;padding:0;border:none;
+}
+body.work-page .film .wrap{padding-left:0;padding-right:0;margin-left:0}
+body.work-page .film-blurb{font-size:var(--t-body);line-height:1.45}
+
+/* 404 */
+body.err .err-nav a{
+  border:none;padding:0;font-family:var(--grotesk);font-size:var(--ui);
+  letter-spacing:.01em;
+}
+body.err .err-nav{gap:0 .75em;font-size:var(--ui)}
+
+/* ---------- footer: a panel inside the margins ---------- */
+
+body[class] .home-foot,
+body[class] .err-foot,
+body[class] .pf-foot{padding:0 var(--pad) var(--pad);border-top:none}
+body.portfolio .pf-foot .wrap{padding:0}
+body[class] .home-foot .foot,
+body[class] .pf-foot .foot,
+body[class] .err-foot .foot{
+  flex-direction:column;flex-wrap:nowrap;align-items:flex-start;
+  justify-content:flex-start;gap:0;
+  min-height:clamp(300px,34vw,480px);margin:0;padding:15px;
+  background:var(--panel);border:none;border-radius:var(--radius);
+  font-family:var(--grotesk);font-size:var(--ui);line-height:1.3;
+  letter-spacing:0;color:var(--paper);
+}
+body[class] .foot-mark{
+  font-family:var(--grotesk);font-size:inherit;letter-spacing:.01em;
+  margin-bottom:clamp(30px,4vw,54px);
+}
+body[class] .foot a{
+  text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:.16em;transition:color .35s;
+}
+@media (hover:hover){
+  body[class] .foot a:hover{color:var(--gold-pale)}
+}
+body[class] .foot > :last-child{margin-top:auto}
+
+/* ---------- pop-outs: the bar carries through ---------- */
+
+body[class] .ov-bar{height:var(--bar);padding:0 var(--pad);border-bottom:none}
+body[class] .ov-title,
+body[class] .ov-close{
+  font-family:var(--grotesk);font-weight:400;font-size:var(--ui);
+  line-height:1.3;letter-spacing:.01em;
+}
+body[class] .ov-close{border:none;padding:.4em 0;margin-left:auto}
+@media (hover:hover){
+  body[class] .ov-close:hover{color:var(--gold-pale)}
+}
+body[class] .press-head{font-size:var(--ui)}
+/* only as wide as the words, so clicking beside them closes */
+body[class] .ov-role,
+body[class] .ov-blurb{width:fit-content}
+
+/* ---------- photo viewer (js/gallery.js) ---------- */
+
+.gal-nav{display:flex;gap:.75em;margin-left:auto;font-size:var(--ui)}
+.gal-nav [data-step]:disabled{opacity:.35;cursor:default}
+.gal-track{
+  flex:1;min-height:0;display:flex;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;
+}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track.is-gliding{scroll-snap-type:none}
+.gal-slide{
+  flex:0 0 100%;height:100%;padding:0 var(--pad) var(--pad);
+  display:flex;align-items:center;justify-content:center;
+  scroll-snap-align:center;scroll-snap-stop:always;
+}
+.gal-slide img{
+  display:block;max-width:100%;max-height:100%;width:auto;height:auto;
+  background:var(--panel);cursor:grab;user-select:none;-webkit-user-drag:none;
+}
+.gal-track.is-dragging img{cursor:grabbing}
+
+/* link above the homepage photos: same size as the footer links */
+body[class] .photo-foot{margin:0 0 15px}
+body[class] .photo-foot .link-out{
+  font-size:var(--ui);letter-spacing:0;color:var(--paper);
+  border:none;padding:0;text-decoration:none;
+}
+
+/* sideways rows: no scrollbar line; drag, swipe or arrow keys (js/drag-scroll.js) */
+body.no-snap #selects .photo-grid,
+body.portfolio .pf-project-grid{scrollbar-width:none}
+body.no-snap #selects .photo-grid::-webkit-scrollbar,
+body.portfolio .pf-project-grid::-webkit-scrollbar{display:none}
+body.portfolio .pf-project-grid{padding-bottom:0;margin-bottom:0}
+.photo-grid.is-dragging,.photo-grid.is-dragging *,
+.pf-project-grid.is-dragging,.pf-project-grid.is-dragging *{cursor:grabbing;user-select:none}
+
+/* credits: spacing separates the rows, not lines */
+body[class] .credits dt,
+body[class] .credits dd{border:none;padding:.35rem 0}
+
+/* text links outside the nav: one hover */
+body.portfolio .about-reach a{
+  border:none;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;
+}
+body[class] .link-out,
+body[class] .back,
+body.portfolio .about-reach a{transition:color .35s}
+@media (hover:hover){
+  body[class] .photo-foot .link-out:hover,
+  body[class] .back:hover,
+  body.portfolio .about-reach a:hover,
+  body.err .err-nav a:hover{color:var(--gold-pale)}
+}
+body[class] .photo-foot .link-out:focus-visible,
+body[class] .back:focus-visible{color:var(--gold-pale)}

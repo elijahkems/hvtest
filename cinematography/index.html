@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cinematography — hannah varnell</title>
+<link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-96.png?v=1" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta name="description" content="Cinematography by Hannah Varnell — camera work across commercial, artist, documentary and social.">
+<link rel="canonical" href="https://hannahvarnell.com/cinematography">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hannah Varnell">
+<meta property="og:title" content="Cinematography — Hannah Varnell">
+<meta property="og:description" content="Camera work across commercial, artist, documentary and social.">
+<meta property="og:url" content="https://hannahvarnell.com/cinematography">
+<meta property="og:image" content="/images/reel-cine-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=56">
+<link rel="stylesheet" href="/css/portfolio.css?v=25">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/frame.css?v=29">
+<script src="/js/stagger.js?v=3"></script>
+</head>
+<body class="portfolio cine-hero">
+
+<a class="skip" href="#cine-main">skip to content</a>
+<h1 class="sr-only">hannah varnell — cinematography</h1>
+
+<nav class="nav" aria-label="primary">
+  <a class="nav-mark" href="/">hv</a>
+  <div class="nav-links">
+    <a href="/#directing">directing</a>
+    <a href="/photography">photo</a>
+    <a href="/cinematography" aria-current="page">cine</a>
+    <a href="/about">about</a>
+  </div>
+</nav>
+
+<!-- Hero matches the homepage's: full-bleed autoplay video, kicker +
+     role line, scroll cue — same .hero/.hero-media/.hero-id classes,
+     just "cinematography" in place of the homepage's three role tags.
+     Reused as both the visual hero AND the demo reel itself (same
+     video the old click-to-play player used), rather than a separate
+     static hero clip plus a reel further down. -->
+<main id="cine-main">
+  <section class="sec hero" id="cine-hero" aria-label="Hannah Varnell — cinematography">
+    <div class="hero-media">
+      <video src="/images/reel-cine.mp4" autoplay muted loop playsinline preload="auto"
+             poster="/images/reel-cine-poster.jpg" aria-hidden="true"></video>
+    </div>
+    <p class="tagline"><span>hannah varnell</span> <span>cinematography</span></p>
+    <span class="scroll-cue scroll-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8l6 6 6-6"/>
+        <path d="M6 14l6 6 6-6"/>
+      </svg>
+    </span>
+  </section>
+
+  <!-- Filterable category grid, same filters+grid+tile pattern as the
+       homepage's "directing" section (id="work-grid" is literal, not a
+       new pattern, so the existing filter/credits/overlay code just
+       works unchanged). I Need Space (in-production documentary) and
+       Prior Waste (independent fashion film) used to sit in a small
+       uncategorized row above the grid; both now have real homes —
+       documentary and artist respectively — so that row is gone and
+       everything lives under one tab or another. -->
+  <section class="sec" aria-label="Cinematography by category">
+    <div class="wrap">
+      <div class="filters" role="tablist" aria-label="Filter cinematography">
+        <button class="filter" role="tab" aria-selected="true"  data-filter="commercial">commercial</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="artist">artist</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="documentary">documentary</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="social">social</button>
+      </div>
+
+      <div class="grid" id="work-grid">
+        <button class="tile" data-cat="commercial" data-spot="hebafia" data-name="HEB Afia Foods">
+          <video src="/images/spot-hebafia.mp4" poster="/images/spot-hebafia-cover.jpg" muted loop playsinline preload="none" aria-label="HEB Afia Foods"></video>
+          <span class="tile-cap"><span class="tile-name">HEB Afia Foods</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="reverie" data-name="Reverie Hair">
+          <img src="/images/cine-reverie.jpg" alt="Reverie Hair" loading="lazy">
+          <span class="tile-cap"><span class="tile-name">Reverie Hair</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="itshershot" data-name="Nike — It's Her Shot">
+          <img src="/images/cine-itshershot.jpg" alt="Nike — It's Her Shot" loading="lazy">
+          <span class="tile-cap"><span class="tile-name">It's Her Shot</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="indeed" data-name="Indeed Idea Center">
+          <video src="/images/spot-indeed.mp4" poster="/images/spot-indeed-poster.jpg" muted loop playsinline preload="none" aria-label="Indeed Idea Center"></video>
+          <span class="tile-cap"><span class="tile-name">Indeed Idea Center</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="fetch" data-name="FETCH">
+          <video src="/images/spot-fetch.mp4" poster="/images/spot-fetch-poster.jpg" muted loop playsinline preload="none" aria-label="FETCH"></video>
+          <span class="tile-cap"><span class="tile-name">FETCH</span></span>
+        </button>
+        <button class="tile" data-cat="commercial social" data-spot="sylvanpools" data-name="Anthony &amp; Sylvan Pools">
+          <video src="/images/spot-sylvanpools.mp4" poster="/images/spot-sylvanpools-poster.jpg" muted loop playsinline preload="none" aria-label="Anthony &amp; Sylvan Pools"></video>
+          <span class="tile-cap"><span class="tile-name">Anthony &amp; Sylvan Pools</span></span>
+        </button>
+
+        <button class="tile" data-cat="artist" data-spot="priorwaste" data-name="Prior Waste" hidden>
+          <video src="/images/work-priorwaste.mp4" poster="/images/cine-priorwaste.jpg" muted loop playsinline preload="none" aria-label="Prior Waste"></video>
+          <span class="tile-cap"><span class="tile-name">Prior Waste</span></span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="babidoll" data-name="BabiDoll — Molasses" hidden>
+          <img src="/images/cine-babidoll.jpg" alt="BabiDoll — Molasses" loading="lazy">
+          <span class="tile-cap"><span class="tile-name">BabiDoll — Molasses</span></span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="girlslikeus" data-name="Girls Like Us" hidden>
+          <img src="/images/spot-girlslikeus-poster.jpg" alt="Girls Like Us" loading="lazy">
+          <span class="tile-cap"><span class="tile-name">Girls Like Us</span></span>
+        </button>
+
+        <button class="tile" data-cat="documentary" data-spot="ineedspace" data-name="I Need Space" hidden>
+          <img src="/images/moment.jpg" alt="I Need Space" loading="lazy">
+          <span class="tile-cap"><span class="tile-name">I Need Space</span></span>
+        </button>
+
+        <button class="tile" data-cat="social" data-spot="fostergrant" data-name="Foster Grant Eyewear" hidden>
+          <video src="/images/spot-fostergrant.mp4" poster="/images/spot-fostergrant-poster.jpg" muted loop playsinline preload="none" aria-label="Foster Grant Eyewear"></video>
+          <span class="tile-cap"><span class="tile-name">Foster Grant Eyewear</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="selfedge" data-name="Self Edge Boutique" hidden>
+          <video src="/images/spot-selfedge.mp4" poster="/images/spot-selfedge-poster.jpg" muted loop playsinline preload="none" aria-label="Self Edge Boutique"></video>
+          <span class="tile-cap"><span class="tile-name">Self Edge Boutique</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="usaa" data-name="USAA" hidden>
+          <video src="/images/spot-usaa.mp4" poster="/images/spot-usaa-poster.jpg" muted loop playsinline preload="none" aria-label="USAA"></video>
+          <span class="tile-cap"><span class="tile-name">USAA</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="allyoga" data-name="All Yoga" hidden>
+          <video src="/images/spot-allyoga.mp4" poster="/images/spot-allyoga-poster.jpg" muted loop playsinline preload="none" aria-label="All Yoga"></video>
+          <span class="tile-cap"><span class="tile-name">All Yoga</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="ford" data-name="Ford" hidden>
+          <video src="/images/spot-ford.mp4" poster="/images/spot-ford-poster.jpg" muted loop playsinline preload="none" aria-label="Ford"></video>
+          <span class="tile-cap"><span class="tile-name">Ford</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="sxsw" data-name="SXSW Politics House" hidden>
+          <video src="/images/spot-sxsw.mp4" poster="/images/spot-sxsw-poster.jpg" muted loop playsinline preload="none" aria-label="SXSW Politics House"></video>
+          <span class="tile-cap"><span class="tile-name">SXSW Politics House</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="tipico" data-name="Tipico" hidden>
+          <video src="/images/spot-tipico.mp4" poster="/images/spot-tipico-poster.jpg" muted loop playsinline preload="none" aria-label="Tipico"></video>
+          <span class="tile-cap"><span class="tile-name">Tipico</span></span>
+        </button>
+        <button class="tile" data-cat="social" data-spot="sonos" data-name="Sonos" hidden>
+          <video src="/images/spot-sonos.mp4" poster="/images/spot-sonos-poster.jpg" muted loop playsinline preload="none" aria-label="Sonos"></video>
+          <span class="tile-cap"><span class="tile-name">Sonos</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pf-foot">
+  <div class="wrap">
+    <div class="foot">
+      <span class="foot-mark">hv</span>
+      <span><a href="mailto:hi@hannahvarnell.com">hi@hannahvarnell.com</a></span>
+      <span><a href="https://instagram.com/hannahvarn3ll" rel="me noopener">@hannahvarn3ll</a></span>
+      <span>© 2026 hannah varnell</span>
+    </div>
+  </div>
+</footer>
+
+<!-- pop-out overlays — same #ov markup/behavior as index.html and
+     hvfilms (site.js, not portfolio.js, since these tiles use the
+     CREDITS/data-spot system, not the plain image lightbox). -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-title" hidden>
+  <div class="ov-bar">
+    <span class="ov-title" id="ov-title"></span>
+    <button class="ov-close" data-close>close ✕</button>
+  </div>
+  <div class="ov-body" id="ov-body"></div>
+</div>
+
+<script src="/js/site.js?v=34"></script>
+<script src="/js/tabs.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>photography — hannah varnell</title>
+<link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-96.png?v=1" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta name="description" content="Photography by Hannah Varnell — people, lifestyle, editorial and music. Stills of people, subcultures and rituals, shot in Austin, Texas and worldwide.">
+<link rel="canonical" href="https://hannahvarnell.com/photography">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hannah Varnell">
+<meta property="og:title" content="Photography — Hannah Varnell">
+<meta property="og:description" content="People, lifestyle, editorial and music photography by Hannah Varnell.">
+<meta property="og:url" content="https://hannahvarnell.com/photography">
+<meta property="og:image" content="/images/album-people.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=56">
+<link rel="stylesheet" href="/css/portfolio.css?v=25">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/frame.css?v=29">
+<script src="/js/stagger.js?v=3"></script>
+</head>
+<body class="portfolio">
+
+<a class="skip" href="#gallery">skip to content</a>
+
+<nav class="nav" aria-label="primary">
+  <a class="nav-mark" href="/">hv</a>
+  <div class="nav-links">
+    <a href="/#directing">directing</a>
+    <a href="/photography" aria-current="page">photo</a>
+    <a href="/cinematography">cine</a>
+    <a href="/about">about</a>
+  </div>
+</nav>
+
+<!-- Filterable gallery — same pattern as the homepage's directing section:
+     one shared tile grid, filter tabs toggle which album's photos show.
+     Tiles + grid are built from the manifest by js/portfolio.js. -->
+<main id="gallery">
+  <h1 class="sr-only">photography</h1>
+  <div class="wrap">
+    <div class="filters" role="tablist" aria-label="Filter photography by album">
+      <button class="filter" role="tab" aria-selected="true"  data-filter="selects">selects</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="people">people</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="lifestyle">lifestyle</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="editorial">editorial</button>
+      <button class="filter" role="tab" aria-selected="false" data-filter="music">music</button>
+    </div>
+    <div class="grid" id="photo-grid"></div>
+  </div>
+</main>
+
+<!-- Standalone project sections, below the filterable grid — title,
+     placeholder description, then that project's own photos. Same
+     shape as rachelmcdonald.com/films: name, a few lines about it,
+     then the work itself. Text is placeholder until Hannah sends
+     real copy for each. -->
+<section class="pf-project" id="jvn-grove">
+  <div class="wrap">
+    <h2 class="pf-project-title">jvn grove</h2>
+    <p class="pf-project-desc">A partnership with Grove Collaborative, documenting Jonathan Van Ness at home with the brand's sustainable cleaning line. Shot unposed and lifestyle-first — an ordinary afternoon of chores, light, and a little flair, in place of a traditional product shoot.</p>
+  </div>
+  <div class="grid pf-project-grid" data-album-dir="jvn-grove"></div>
+</section>
+
+<section class="pf-project" id="spirali-bodywork">
+  <div class="wrap">
+    <h2 class="pf-project-title">spirali bodywork</h2>
+    <p class="pf-project-desc">Placeholder description — a few lines about this project will go here once Hannah sends the copy.</p>
+  </div>
+  <div class="grid pf-project-grid" data-album-dir="jvn-grove-1"></div>
+</section>
+
+<section class="pf-project" id="home-water">
+  <div class="wrap">
+    <h2 class="pf-project-title">home water</h2>
+    <p class="pf-project-desc">Placeholder description — a few lines about this project will go here once Hannah sends the copy.</p>
+  </div>
+  <div class="grid pf-project-grid" data-album-dir="homewater"></div>
+</section>
+
+<footer class="pf-foot">
+  <div class="wrap">
+    <div class="foot">
+      <span class="foot-mark">hv</span>
+      <span><a href="mailto:hi@hannahvarnell.com">hi@hannahvarnell.com</a></span>
+      <span><a href="https://instagram.com/hannahvarn3ll" rel="me noopener">@hannahvarn3ll</a></span>
+      <span>© 2026 hannah varnell</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/portfolio.js?v=39"></script>
+<script src="/js/gallery.js?v=3"></script>
+<script src="/js/tabs.js?v=1"></script>
+<script src="/js/drag-scroll.js?v=1"></script>
+<script src="/js/scrollbar.js?v=3"></script>
+</body>
+</html>

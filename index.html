@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hannah varnell — creative director · director · photographer</title>
+<link rel="icon" href="/favicon.ico?v=1" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-96.png?v=1" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta name="description" content="Hannah Varnell is a director and founder fascinated by identity, culture, and human connection. Creative director, director, photographer. Austin, Texas — available worldwide.">
+<link rel="canonical" href="https://hannahvarnell.com/">
+
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Hannah Varnell">
+<meta property="og:title" content="Hannah Varnell — Creative Director, Director, Photographer">
+<meta property="og:description" content="Hannah Varnell is a director and founder fascinated by identity, culture, and human connection. Austin, Texas.">
+<meta property="og:url" content="https://hannahvarnell.com/">
+<meta property="og:image" content="/images/statement.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=56">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/frame.css?v=29">
+<link rel="stylesheet" href="/css/loader.css?v=5">
+<script src="/js/loader.js?v=7"></script>
+<script src="/js/stagger.js?v=3"></script>
+</head>
+<body class="no-snap">
+
+<a class="skip" href="#directing">skip to content</a>
+<!-- Page's only h1 — was on the statement section (removed below); kept
+     visually hidden here rather than dropped, so the page still has one. -->
+<h1 class="sr-only">hannah varnell</h1>
+
+<nav class="nav" aria-label="primary">
+  <a class="nav-mark" href="#hero">hv</a>
+  <div class="nav-links">
+    <a href="#directing">directing</a>
+    <a href="/photography">photo</a>
+    <a href="/cinematography">cine</a>
+    <a href="/about">about</a>
+  </div>
+</nav>
+
+<main class="scroller" id="scroller">
+
+  <!-- 01 hero — the directing reel, name, and role line.
+       Role changed per Hannah's directive: founder -> photographer. -->
+  <section class="sec hero" id="hero" aria-label="Hannah Varnell">
+    <div class="hero-media">
+      <video src="/images/reel-directing.mp4" autoplay muted loop playsinline preload="auto"
+             poster="/images/reel-directing-poster.jpg" aria-hidden="true"></video>
+    </div>
+    <p class="tagline"><span>hannah varnell</span> <span>creative director <i>·</i> director <i>·</i> photographer</span></p>
+    <!-- "watch with sound" removed per directive — the hero reel plays
+         silent + looping only now, no click-through to an audio version -->
+    <span class="scroll-cue scroll-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 8l6 6 6-6"/>
+        <path d="M6 14l6 6 6-6"/>
+      </svg>
+    </span>
+  </section>
+
+  <!-- 02 selected works — was "brand films + campaigns" under "selected work
+       — directing"; retitled and the sec-head numbering (tied to the old
+       11-section count) dropped since it no longer means anything now that
+       the homepage is just hero + this. The statement section that used to
+       sit between them was removed outright. Tile captions removed per
+       Hannah's directive — tiles are still clickable buttons that open the
+       same credits overlay, just with nothing written over the thumbnail
+       itself. -->
+  <section class="sec" id="directing" aria-label="Selected works">
+    <div class="wrap">
+      <div class="filters" role="tablist" aria-label="Filter selected works">
+        <button class="filter" role="tab" aria-selected="true"  data-filter="all">selects</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="commercial">commercial</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="artist">artist</button>
+        <button class="filter" role="tab" aria-selected="false" data-filter="documentary">documentary</button>
+      </div>
+
+      <!-- data-name carries the project name into the overlay title; the
+           .tile-cap/.tile-name span is the same text shown as a hover-only
+           caption on the thumbnail (site.js reads dataset.name first,
+           falling back to the span — matters on pages like hvfilms where
+           the caption shows permanently instead of on hover).
+           "all" (now the default tab) isn't every tile — it's Hannah's
+           curated seven, matched by data-spot in js/site.js's ALL_SPOTS
+           list rather than by data-cat. Their hidden/visible state below
+           is pre-set to match that default so there's no flash of the
+           wrong tiles before JS runs; the filter click handler takes over
+           from there. -->
+      <div class="grid" id="work-grid">
+        <button class="tile" data-cat="commercial" data-spot="beats" data-name="Beats">
+          <video src="/images/work-beats.mp4" poster="/images/work-beats-cover.jpg" muted loop playsinline preload="none" aria-label="Beats"></video>
+          <span class="tile-cap"><span class="tile-name">Beats</span></span>
+          <span class="tile-client" aria-hidden="true">Beats</span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="dell" data-name="Dell" hidden>
+          <video src="/images/work-dell.mp4" poster="/images/work-dell-cover.jpg" muted loop playsinline preload="none" aria-label="Dell"></video>
+          <span class="tile-cap"><span class="tile-name">Dell</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="hebspellingbee" data-name="HEB Spelling Bee" hidden>
+          <video src="/images/work-hebspellingbee.mp4" poster="/images/work-hebspellingbee-cover.jpg" muted loop playsinline preload="none" aria-label="HEB Spelling Bee"></video>
+          <span class="tile-cap"><span class="tile-name">HEB Spelling Bee</span></span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="pg" data-name="Procter + Gamble">
+          <video src="/images/work-pg.mp4?v=2" poster="/images/work-pg-cover.jpg" muted loop playsinline preload="none" aria-label="Procter + Gamble"></video>
+          <span class="tile-cap"><span class="tile-name">Procter + Gamble</span></span>
+          <span class="tile-client" aria-hidden="true">Procter + Gamble</span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="square" data-name="Square - Las Ofrendas" hidden>
+          <video src="/images/work-square.mp4" poster="/images/work-square-cover.jpg" muted loop playsinline preload="none" aria-label="Square - Las Ofrendas"></video>
+          <span class="tile-cap"><span class="tile-name">Square - Las Ofrendas</span></span>
+          <span class="tile-client" aria-hidden="true">Square</span>
+        </button>
+        <button class="tile" data-cat="commercial" data-spot="tamalitoz" data-name="HEB Tamalitoz">
+          <video src="/images/work-tamalitoz.mp4?v=2" poster="/images/work-tamalitoz-cover.jpg" muted loop playsinline preload="none" aria-label="HEB Tamalitoz"></video>
+          <span class="tile-cap"><span class="tile-name">HEB Tamalitoz</span></span>
+          <span class="tile-client" aria-hidden="true">HEB</span>
+        </button>
+
+        <button class="tile" data-cat="artist" data-spot="missbitch" data-name="Miss B*tch" hidden>
+          <video src="/images/work-missbitch.mp4" poster="/images/work-missbitch-cover.jpg" muted loop playsinline preload="none" aria-label="Miss B*tch"></video>
+          <span class="tile-cap"><span class="tile-name">Miss B*tch</span></span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="metanoia" data-name="METANOIA">
+          <video src="/images/work-metanoia.mp4" poster="/images/work-metanoia-cover.jpg" muted loop playsinline preload="none" aria-label="METANOIA"></video>
+          <span class="tile-cap"><span class="tile-name">METANOIA</span></span>
+          <span class="tile-client" aria-hidden="true">Metanoia</span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="veneration" data-name="VENERATION" hidden>
+          <video src="/images/work-veneration.mp4" poster="/images/work-veneration-cover.jpg" muted loop playsinline preload="none" aria-label="VENERATION"></video>
+          <span class="tile-cap"><span class="tile-name">VENERATION</span></span>
+          <span class="tile-client" aria-hidden="true">Veneration</span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="anamnesis" data-name="ANAMNESIS">
+          <video src="/images/work-anamnesis.mp4" poster="/images/work-anamnesis-cover.jpg" muted loop playsinline preload="none" aria-label="ANAMNESIS"></video>
+          <span class="tile-cap"><span class="tile-name">ANAMNESIS</span></span>
+          <span class="tile-client" aria-hidden="true">Anamnesis</span>
+        </button>
+        <button class="tile" data-cat="artist" data-spot="priorwaste" data-name="Prior Waste">
+          <video src="/images/work-priorwaste.mp4" poster="/images/work-priorwaste-cover.jpg" muted loop playsinline preload="none" aria-label="Prior Waste"></video>
+          <span class="tile-cap"><span class="tile-name">Prior Waste</span></span>
+          <span class="tile-client" aria-hidden="true">Prior Waste</span>
+        </button>
+
+        <button class="tile" data-cat="documentary" data-spot="battleground" data-name="Battleground" hidden>
+          <video src="/images/work-battleground.mp4?v=2" poster="/images/work-battleground-cover.jpg" muted loop playsinline preload="none" aria-label="Battleground"></video>
+          <span class="tile-cap"><span class="tile-name">Battleground</span></span>
+        </button>
+        <button class="tile" data-cat="documentary" data-spot="bbdoc" data-name="Bloodbath Studio" hidden>
+          <video src="/images/work-bbdoc.mp4?v=2" poster="/images/work-bbdoc-cover.jpg" muted loop playsinline preload="none" aria-label="Bloodbath Studio"></video>
+          <span class="tile-cap"><span class="tile-name">Bloodbath Studio</span></span>
+        </button>
+        <!-- pulled from hannahvarnell.com/documentarydirecting — the old
+             category page itself had no gallery (just links out); real
+             credits came from the project's own old page. Squarespace
+             listed 4 self-hosted clips with no stated ordering; using the
+             first in page order, others noted in OPEN-ITEMS.md. -->
+        <button class="tile" data-cat="documentary" data-spot="sxsw" data-name="SXSW Politics House" hidden>
+          <video src="/images/spot-sxsw.mp4" poster="/images/spot-sxsw-poster.jpg" muted loop playsinline preload="none" aria-label="SXSW Politics House"></video>
+          <span class="tile-cap"><span class="tile-name">SXSW Politics House</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 selected clients — brought back from the original site's "trusted
+       by" list. .trusted/.clients are shared, generic classes (already
+       used by hvfilms's own "06 trusted by" section), not hvfilms-specific,
+       so reusing them here doesn't touch that page. Styled to match
+       "selected works" above (grotesk heading) rather than hvfilms's
+       numbered sec-head, which this page doesn't use anywhere else. -->
+  <section class="sec trusted" id="clients" aria-label="Selected clients">
+    <div class="wrap">
+      <h2 class="sec-title">trusted by</h2>
+      <ul class="clients">
+        <li>Dell</li><li>Square</li><li>Procter + Gamble</li><li>H-E-B</li>
+        <li>Netflix</li><li>Beats</li><li>Indeed</li><li>Nike</li>
+        <li>PBS</li><li>Sonos</li><li>The Hartford</li><li>Modelo</li>
+        <li>Capital One</li><li>Al Jazeera</li><li>BBC</li><li>Travel Channel</li>
+        <li>Food Network</li><li>Southwest Airlines</li><li>The New York Times</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 selects — photo grid built from Hannah's "Selects Album" (12
+       images, resized/optimized into images/albums/selects/ and added to
+       the shared albums manifest). Individual tiles open full-size in the
+       existing #ov overlay via a new data-photo handler in site.js —
+       data-album already existed but opens a whole album's grid at once
+       (used on hvfilms); this is the single-image version for a grid
+       where each photo is already visible. -->
+  <section class="sec" id="selects" aria-label="Photography selects">
+    <div class="wrap">
+      <div class="photo-foot">
+        <a class="link-out" href="/photography">full photography portfolio →</a>
+      </div>
+      <div class="photo-grid">
+        <button class="photo-tile" data-photo="/images/albums/selects/01.jpg">
+          <img src="/images/albums/selects/01.jpg" alt="Photography select 1" loading="lazy" width="1300" height="867">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/02.jpg">
+          <img src="/images/albums/selects/02.jpg" alt="Photography select 2" loading="lazy" width="1500" height="1500">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/03.jpg">
+          <img src="/images/albums/selects/03.jpg" alt="Photography select 3" loading="lazy" width="1540" height="1518">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/04.jpg">
+          <img src="/images/albums/selects/04.jpg" alt="Photography select 4" loading="lazy" width="1024" height="679">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/05.jpg">
+          <img src="/images/albums/selects/05.jpg" alt="Photography select 5" loading="lazy" width="2000" height="1513">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/06.jpg">
+          <img src="/images/albums/selects/06.jpg" alt="Photography select 6" loading="lazy" width="1024" height="686">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/07.jpg">
+          <img src="/images/albums/selects/07.jpg" alt="Photography select 7" loading="lazy" width="1440" height="967">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/08.jpg">
+          <img src="/images/albums/selects/08.jpg" alt="Photography select 8" loading="lazy" width="2000" height="1970">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/09.jpg">
+          <img src="/images/albums/selects/09.jpg" alt="Photography select 9" loading="lazy" width="1155" height="1540">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/10.jpg">
+          <img src="/images/albums/selects/10.jpg" alt="Photography select 10" loading="lazy" width="1694" height="1668">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/11.jpg">
+          <img src="/images/albums/selects/11.jpg" alt="Photography select 11" loading="lazy" width="1046" height="1580">
+        </button>
+        <button class="photo-tile" data-photo="/images/albums/selects/12b.jpg">
+          <img src="/images/albums/selects/12b.jpg" alt="Photography select 12" loading="lazy" width="1440" height="954">
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Not one of the three directive sections — a compact, non-scroll-snapped
+     strip so copyright and socials still exist
+     somewhere on the site. Easy to cut entirely if that's not wanted; see
+     the chat for why I added it rather than dropping this content silently. -->
+<footer class="home-foot">
+  <div class="wrap foot">
+    <span class="foot-mark">hv</span>
+    <a href="mailto:hi@hannahvarnell.com">hi@hannahvarnell.com</a>
+    <a href="https://instagram.com/hannahvarn3ll" rel="me noopener">@hannahvarn3ll</a>
+    <span>© 2026 hannah varnell</span>
+  </div>
+</footer>
+
+<!-- pop-out overlays -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-title" hidden>
+  <div class="ov-bar">
+    <span class="ov-title" id="ov-title"></span>
+    <button class="ov-close" data-close>close ✕</button>
+  </div>
+  <div class="ov-body" id="ov-body"></div>
+</div>
+
+<script src="/js/site.js?v=34"></script>
+<script src="/js/gallery.js?v=3"></script>
+<script src="/js/tabs.js?v=1"></script>
+<script src="/js/drag-scroll.js?v=1"></script>
+<script src="/js/scrollbar.js?v=3"></script>
+</body>
+</html>
