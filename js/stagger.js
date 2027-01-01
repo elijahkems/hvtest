@@ -9,10 +9,9 @@
     '.pf-project-title', '.pf-project-desc', '.pf-project-grid img', '.pf-grid img',
     '.about-media', '.about-copy p', '.about-reach', '.film', '.err-main .wrap > *'].join(',');
   var ROWS = '.photo-grid, .pf-project-grid';   // sideways rows come in as one set
-  var root = document.documentElement;
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
-  if (!('IntersectionObserver' in window) || !root.animate) return;
+  if (!('IntersectionObserver' in window) || !document.documentElement.animate) return;
   if (!local && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var css = document.createElement('style');
@@ -77,9 +76,9 @@
   }
 
   // photos are built from a list and then sorted by colour; wait for the order to settle
-  var sorted = false, opening = false, ready = false;
+  var sorted = false, ready = false;
   function start() {
-    if (!ready || opening) return;
+    if (!ready) return;
     watch(all(ITEMS).filter(function (el) { return sorted || !el.closest('#photo-grid'); }));
   }
   function settle() { if (!sorted) { sorted = true; start(); } }
@@ -89,17 +88,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     ready = true;
-    if (root.dataset.ld) {
-      // the opening brings in the name itself; the rest waits for it to finish
-      opening = true;
-      all('.tagline > span').forEach(function (el) { el.dataset.shown = ''; });
-      new MutationObserver(function (m, mo) {
-        if (root.dataset.ld) return;
-        mo.disconnect();
-        opening = false;
-        start();
-      }).observe(root, { attributes: true, attributeFilter: ['data-ld'] });
-    }
     start();
 
     var current = document.querySelector('.filters .filter[aria-selected="true"]');
